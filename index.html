@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hi Mom ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #fff1f3 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floral background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 0, 0, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(139, 0, 0, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 40% 60%, rgba(139, 0, 0, 0.05) 1px, transparent 1px);
+            background-size: 200px 200px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* Question Page */
+        .question-page {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .floral-decoration {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.1);
+            border: 3px solid #d81b60;
+            backdrop-filter: blur(10px);
+        }
+
+        .question {
+            font-size: 28px;
+            color: #880e4f;
+            margin-bottom: 40px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-shadow: 1px 1px 2px rgba(255, 192, 203, 0.3);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .yes-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(216, 27, 96, 0.5);
+        }
+
+        .yes-btn:active {
+            transform: scale(0.98);
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+            color: #ffc0cb;
+            border: 2px solid #d81b60;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(26, 26, 26, 0.3);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .no-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Yes Page */
+        .yes-page {
+            animation: fadeIn 0.5s ease-in;
+            display: none;
+        }
+
+        .love-message {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 50px 30px;
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.1);
+            border: 3px solid #d81b60;
+            backdrop-filter: blur(10px);
+        }
+
+        .heart-animation {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .message-text {
+            font-size: 24px;
+            color: #880e4f;
+            margin-bottom: 20px;
+            font-weight: 600;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(255, 192, 203, 0.3);
+        }
+
+        .message-text .love-word {
+            font-size: 32px;
+            color: #d81b60;
+            font-weight: 900;
+        }
+
+        .try-again-text {
+            font-size: 18px;
+            color: #880e4f;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #d81b60 0%, #c2185b 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(216, 27, 96, 0.3);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(216, 27, 96, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Flower decorations */
+        .flower {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flower-1 {
+            top: 10%;
+            left: 5%;
+            animation: rotate 6s linear infinite;
+        }
+
+        .flower-2 {
+            top: 80%;
+            right: 5%;
+            animation: rotate 8s linear infinite reverse;
+        }
+
+        .flower-3 {
+            top: 50%;
+            left: 2%;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .question {
+                font-size: 24px;
+            }
+
+            .message-text {
+                font-size: 20px;
+            }
+
+            .message-text .love-word {
+                font-size: 28px;
+            }
+
+            .question-box,
+            .love-message {
+                padding: 30px 20px;
+                border-radius: 20px;
+            }
+
+            .button-container {
+                gap: 15px;
+            }
+
+            .yes-btn,
+            .no-btn {
+                padding: 12px 30px;
+                font-size: 16px;
+                min-width: 120px;
+            }
+
+            .floral-decoration {
+                font-size: 2.5rem;
+            }
+
+            .heart-animation {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 15px;
+            }
+
+            .question {
+                font-size: 20px;
+            }
+
+            .message-text {
+                font-size: 18px;
+            }
+
+            .yes-btn,
+            .no-btn {
+                padding: 10px 25px;
+                font-size: 14px;
+                min-width: 100px;
+            }
+
+            .question-box,
+            .love-message {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Decorative flowers -->
+    <div class="flower flower-1">🌹</div>
+    <div class="flower flower-2">🖤</div>
+    <div class="flower flower-3">🌺</div>
+
+    <div class="container">
+        <!-- Question Page -->
+        <div class="question-page" id="questionPage">
+            <div class="floral-decoration">🌹</div>
+            <div class="question-box">
+                <div class="question">Hi Mom ❤️<br>Do you like me?</div>
+                <div class="button-container">
+                    <button class="yes-btn" onclick="showYesPage()">Yes ❤️</button>
+                    <button class="no-btn" id="noBtn" onclick="moveButton()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yes Page -->
+        <div class="yes-page" id="yesPage">
+            <div class="heart-animation">❤️🌹❤️</div>
+            <div class="love-message">
+                <div class="message-text">
+                    Hi Prema Mom<br>
+                    <span class="love-word">I LOVE YOU</span><br>
+                    <span>SO MUCH!!!!!!</span>
+                </div>
+                <div class="try-again-text">💕 You mean everything to me 💕</div>
+                <button class="reset-btn" onclick="backToQuestion()">← Go Back</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+
+        function moveButton() {
+            // Get random position
+            const randomX = Math.random() * (window.innerWidth - 200);
+            const randomY = Math.random() * (window.innerHeight - 100);
+
+            // Move the button with animation
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.zIndex = '1000';
+
+            // Add a "try again" message
+            const tryAgainMsg = document.createElement('div');
+            tryAgainMsg.textContent = '😄 Try again!';
+            tryAgainMsg.style.position = 'fixed';
+            tryAgainMsg.style.left = randomX + 'px';
+            tryAgainMsg.style.top = (randomY - 50) + 'px';
+            tryAgainMsg.style.fontSize = '20px';
+            tryAgainMsg.style.zIndex = '999';
+            tryAgainMsg.style.animation = 'fadeOutMsg 2s ease-in-out forwards';
+            document.body.appendChild(tryAgainMsg);
+
+            // Remove the message after animation
+            setTimeout(() => tryAgainMsg.remove(), 2000);
+        }
+
+        function showYesPage() {
+            document.getElementById('questionPage').style.display = 'none';
+            document.getElementById('yesPage').style.display = 'block';
+            
+            // Play some celebratory effect
+            createHearts();
+        }
+
+        function backToQuestion() {
+            document.getElementById('yesPage').style.display = 'none';
+            document.getElementById('questionPage').style.display = 'block';
+            
+            // Reset no button position
+            noBtn.style.position = 'relative';
+            noBtn.style.left = '0';
+            noBtn.style.top = '0';
+        }
+
+        function createHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.textContent = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = '0px';
+                heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+                heart.style.zIndex = '500';
+                heart.style.animation = `fall ${2 + Math.random() * 2}s linear forwards`;
+                heart.style.pointerEvents = 'none';
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 4000);
+            }
+        }
+
+        // Add CSS animation for falling hearts
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            @keyframes fadeOutMsg {
+                to {
+                    opacity: 0;
+                    transform: translateY(-30px);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
